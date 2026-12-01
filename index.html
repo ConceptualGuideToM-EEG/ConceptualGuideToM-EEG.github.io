@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recording, Mapping and Analyzing Brain Signals and Networks — Academic Portal</title>
+    <title>From Neuronal Signals to Brain Networks — Academic Portal</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
@@ -198,32 +198,43 @@
         }
     </style>
 <style>
-        #gate { position: fixed; inset: 0; background: #f4f6f9; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        #gate .gate-card { background: #fff; max-width: 440px; width: 100%; padding: 32px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); text-align: center; font-family: system-ui, -apple-system, sans-serif; }
-        #gate h2 { color: #1189AF; margin-top: 0; font-size: 22px; }
-        #gate p { color: #555; font-size: 14px; line-height: 1.5; }
-        #gate input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ced4da; border-radius: 6px; margin-top: 8px; }
-        #gate button { width: 100%; margin-top: 14px; background: #1189AF; color: #fff; border: 0; padding: 13px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        #gate { position: fixed; inset: 0; background: #4F4D50; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; overflow-y: auto; font-family: system-ui, -apple-system, sans-serif; }
+        #gate .gate-wrap { width: 100%; max-width: 520px; text-align: center; }
+        #gate .gate-graphic { max-width: 62%; height: auto; margin-bottom: 8px; }
+        #gate h1 { color: #1189AF; margin: 8px 0 8px 0; font-size: 30px; line-height: 1.2; }
+        #gate .subtitle { color: #D0D9DE; font-size: 14px; margin: 0 0 26px 0; line-height: 1.5; }
+        #gate .gate-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(208, 217, 222, 0.18); border-radius: 12px; padding: 22px; text-align: left; }
+        #gate .gate-card h2 { margin: 0 0 8px 0; font-size: 17px; font-weight: 700; color: #ffffff; }
+        #gate .gate-card p { margin: 0 0 14px 0; font-size: 13.5px; color: #D0D9DE; line-height: 1.55; }
+        #gate input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ced4da; border-radius: 6px; background: #fff; color: #333; }
+        #gate input:focus { outline: 2px solid #1189AF; outline-offset: 1px; }
+        #gate button { width: 100%; margin-top: 14px; background: #1189AF; color: #fff; border: 0; padding: 13px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+        #gate button:hover { background: #0e7292; }
         #gate button:disabled { background: #6c757d; cursor: not-allowed; }
-        #gate-msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: #c0392b; }
+        #gate-msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: #ffb4a8; }
     </style>
 <script src="tutor.js" data-gate="index"></script>
 </head>
 <body>
     <div id="gate">
-        <form class="gate-card" id="gate-form">
-            <h2>Enter your access code</h2>
-            <p>The access code comes with your copy of the book. Copy it from the book's companion page and paste it below to open the tutor and assessment tools.</p>
-            <input type="text" id="gate-code" placeholder="Access code" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-            <button type="submit" id="gate-btn">Continue</button>
-            <div id="gate-msg"></div>
-        </form>
+        <div class="gate-wrap">
+            <img src="header.gif" alt="From Neuronal Signals to Brain Networks" class="gate-graphic">
+            <h1>From Neuronal Signals to Brain Networks</h1>
+            <p class="subtitle"><strong>E. Paraskevopoulos</strong><br>Interactive Companion &amp; Assessment Suite</p>
+            <form class="gate-card" id="gate-form">
+                <h2>Enter your access code</h2>
+                <p>The access code comes with your copy of the book. Copy it from the book's companion page and paste it below to open the tutor and assessment tools.</p>
+                <input type="text" id="gate-code" placeholder="Access code" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+                <button type="submit" id="gate-btn">Continue</button>
+                <div id="gate-msg"></div>
+            </form>
+        </div>
     </div>
 
 
     <div class="gateway-container">
-        <img src="header.gif" alt="Recording, Mapping and Analyzing Brain Signals and Networks" class="header-graphic">
-        <h1>Recording, Mapping and Analyzing Brain Signals and Networks</h1>
+        <img src="header.gif" alt="From Neuronal Signals to Brain Networks" class="header-graphic">
+        <h1>From Neuronal Signals to Brain Networks</h1>
         <p class="subtitle"><strong>E. Paraskevopoulos</strong><br>Interactive Companion &amp; Assessment Suite</p>
 
         <div class="portal-sections">
