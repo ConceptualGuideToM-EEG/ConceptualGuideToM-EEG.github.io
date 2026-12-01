@@ -1,43 +1,327 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>M/EEG Conceptual Guide: companion tools</title>
-  <meta name="description" content="Companion tools for the book A Conceptual Guide to Methods and Applications of M/EEG in Psychology and Neuroscience: a tutor for readers and an assistant for lecturers.">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Neuronal Signals to Brain Networks — Academic Portal</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 32px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .gateway-container {
+            background: #4F4D50;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 740px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .header-graphic {
+            max-width: 48%;
+            height: auto;
+            margin-bottom: 8px;
+        }
+        h1 {
+            color: #1189AF;
+            margin: 8px 0 8px 0;
+            font-size: 30px;
+            line-height: 1.2;
+        }
+        .subtitle {
+            color: #D0D9DE;
+            font-size: 14px;
+            margin: 0 0 28px 0;
+            line-height: 1.5;
+        }
+
+        .portal-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            text-align: left;
+        }
+
+        .portal-group {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(208, 217, 222, 0.18);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .group-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .group-description {
+            margin: 0 0 16px 0;
+            font-size: 13.5px;
+            color: #D0D9DE;
+            line-height: 1.55;
+        }
+
+        .portal-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .portal-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 5px solid #6c757d;
+            background: #D0D9DE;
+        }
+        .portal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .student-theme {
+            border-left-color: #0C5678;
+        }
+        .student-theme:hover {
+            border-color: #0A435E;
+            background: #fafafa;
+        }
+        .instructor-theme {
+            border-left-color: #005F6A;
+        }
+        .instructor-theme:hover {
+            border-color: #004A53;
+            background: #fafafa;
+        }
+
+        .card-text h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            color: #212529;
+        }
+        .card-text p {
+            margin: 0;
+            font-size: 13px;
+            color: #495057;
+            line-height: 1.45;
+        }
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .badge-student {
+            background: #e6fffa;
+            color: #0e7490;
+        }
+        .badge-instructor {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .good-to-know {
+            margin-top: 26px;
+            padding: 20px 22px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(208, 217, 222, 0.2);
+            text-align: left;
+        }
+        .good-to-know h2 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1189AF;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .good-to-know ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #D0D9DE;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .good-to-know li {
+            margin-bottom: 7px;
+        }
+        .good-to-know li:last-child {
+            margin-bottom: 0;
+        }
+        .good-to-know a {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+        .good-to-know a:hover {
+            color: #bae6fd;
+        }
+
+        @media (max-width: 600px) {
+            .gateway-container {
+                padding: 26px 18px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .portal-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+<style>
+        #gate { position: fixed; inset: 0; background: #f4f6f9; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        #gate .gate-card { background: #fff; max-width: 440px; width: 100%; padding: 32px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); text-align: center; font-family: system-ui, -apple-system, sans-serif; }
+        #gate h2 { color: #1189AF; margin-top: 0; font-size: 22px; }
+        #gate p { color: #555; font-size: 14px; line-height: 1.5; }
+        #gate input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ced4da; border-radius: 6px; margin-top: 8px; }
+        #gate button { width: 100%; margin-top: 14px; background: #1189AF; color: #fff; border: 0; padding: 13px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        #gate button:disabled { background: #6c757d; cursor: not-allowed; }
+        #gate-msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: #c0392b; }
+    </style>
+<script src="tutor.js" data-gate="index"></script>
 </head>
 <body>
-<main>
-  <h1>Companion tools for the M/EEG Conceptual Guide</h1>
-  <p class="sub"><em>Recording, Mapping and Analyzing Brain Signals and Networks: A Conceptual Guide to Methods and Applications of M/EEG in Psychology and Neuroscience</em>, by Evangelos Paraskevopoulos.</p>
+    <div id="gate">
+        <form class="gate-card" id="gate-form">
+            <h2>Enter your access code</h2>
+            <p>The access code comes with your copy of the book. Copy it from the book's companion page and paste it below to open the tutor and assessment tools.</p>
+            <input type="text" id="gate-code" placeholder="Access code" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+            <button type="submit" id="gate-btn">Continue</button>
+            <div id="gate-msg"></div>
+        </form>
+    </div>
 
-  <div class="cards">
-    <section class="card">
-      <h2>For readers and students</h2>
-      <p>Ask a question about M/EEG methods and get a short answer, with a pointer to the chapter and section of the book where you can read more.</p>
-      <a class="btn" href="student/">Open the tutor</a>
-    </section>
-    <section class="card">
-      <h2>For lecturers and exam practice</h2>
-      <p>Generate exam-style questions based on the book, and get feedback with a proposed grade and a short rationale for an answer. Lecturers can use it to prepare exams and as a second opinion when grading; students can use it to practise. A lecturer always decides the final grade.</p>
-      <a class="btn" href="lecturer/">Open the exam tools</a>
-    </section>
-  </div>
 
-  <h2>Good to know</h2>
-  <ul>
-    <li>Answers are generated by AI and can contain errors. Please check anything important against the book.</li>
-    <li>The tutor gives short answers on purpose. It is a study aid and not a substitute for reading the book, and it is meant for personal study, not for systematically copying the book's content.</li>
-    <li>In the exam tools, paste only the text of an answer. Never include names, student numbers or anything else that could identify a person. A proposed grade is only a suggestion, and a lecturer decides the final grade.</li>
-    <li>The tools are free, need no account, and are provided as they are. They may change, or be limited by daily usage caps.</li>
-  </ul>
-  <p class="note">See the <a href="privacy.html">privacy notice</a> for what happens to the text you type.</p>
+    <div class="gateway-container">
+        <img src="header.gif" alt="From Neuronal Signals to Brain Networks" class="header-graphic">
+        <h1>From Neuronal Signals to Brain Networks</h1>
+        <p class="subtitle"><strong>E. Paraskevopoulos</strong><br>Interactive Companion &amp; Assessment Suite</p>
 
-  <footer>
-    Maintained by Evangelos Paraskevopoulos, Department of Psychology, University of Cyprus. Contact: [paraskevopoulos.evangelos@ucy.ac.cy].
-    <a href="privacy.html">Privacy</a>
-  </footer>
-</main>
+        <div class="portal-sections">
+            <!-- Student Portal Section -->
+            <div class="portal-group">
+                <div class="group-header">
+                    <h2 class="group-title">For readers and students</h2>
+                    <span class="badge badge-student">Student Portal</span>
+                </div>
+                <p class="group-description">
+                    Ask a question about M/EEG methods and get a short answer, with a pointer to the chapter and section of the book where you can read more.
+                </p>
+                <div class="portal-grid">
+                    <a href="Student_portal.html" class="portal-card student-theme">
+                        <div class="card-text">
+                            <h3>🌱 Student Portal — Ask &amp; Learn Assistant</h3>
+                            <p>Open the interactive M/EEG study tutor with book chapter and section pointers.</p>
+                        </div>
+                        <span class="badge badge-student">Open Portal →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Exam & EvalResponse Portals Section -->
+            <div class="portal-group">
+                <div class="group-header">
+                    <h2 class="group-title">For lecturers and exam practice</h2>
+                    <span class="badge badge-instructor">Exam &amp; Evaluation</span>
+                </div>
+                <p class="group-description">
+                    Generate exam-style questions based on the book, and get feedback with a proposed grade and a short rationale for an answer. Lecturers can use it to prepare exams and as a second opinion when grading; students can use it to practise. A lecturer always decides the final grade.
+                </p>
+                <div class="portal-grid">
+                    <a href="exam_portal.html" class="portal-card instructor-theme">
+                        <div class="card-text">
+                            <h3>🔮 Exam Portal — Question Generator</h3>
+                            <p>Generate exam-style questions and reference criteria grounded in the monograph.</p>
+                        </div>
+                        <span class="badge badge-instructor">Open Portal →</span>
+                    </a>
+
+                    <a href="EvalResponse_portal.html" class="portal-card instructor-theme">
+                        <div class="card-text">
+                            <h3>⚖️ EvalResponse Portal — Answer Evaluation</h3>
+                            <p>Submit a question, rubric, and answer text to receive feedback, a proposed grade, and a short rationale.</p>
+                        </div>
+                        <span class="badge badge-instructor">Open Portal →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- General Good to Know Section -->
+        <div class="good-to-know">
+            <h2>Good to know</h2>
+            <ul>
+                <li>Answers are generated by AI and can contain errors. Please check anything important against the book.</li>
+                <li>The tutor gives short answers on purpose. It is a study aid and not a substitute for reading the book, and it is meant for personal study, not for systematically copying the book's content.</li>
+                <li>In the exam tools, paste only the text of an answer. Never include names, student numbers or anything else that could identify a person. A proposed grade is only a suggestion, and a lecturer decides the final grade.</li>
+                <li>The tools are free, need no account, and are provided as they are. They may change, or be limited by daily usage caps.</li>
+                <li>Maintained by Evangelos Paraskevopoulos, Department of Psychology, University of Cyprus. Contact: <a href="mailto:paraskevopoulos.evangelos@ucy.ac.cy">paraskevopoulos.evangelos@ucy.ac.cy</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <script>
+    (async function () {
+        const gate = document.getElementById('gate');
+        const form = document.getElementById('gate-form');
+        const input = document.getElementById('gate-code');
+        const btn = document.getElementById('gate-btn');
+        const msg = document.getElementById('gate-msg');
+        const open = () => gate.remove();
+
+        async function tryCode(code) {
+            btn.disabled = true; msg.textContent = '';
+            try {
+                if (await MEEG.verify(code)) { open(); return true; }
+                msg.textContent = 'That code was not accepted. Please check it and try again.';
+            } catch (e) {
+                msg.textContent = 'Could not reach the service. Please try again in a moment.';
+            }
+            btn.disabled = false;
+            return false;
+        }
+
+        form.addEventListener('submit', function (ev) { ev.preventDefault(); const c = input.value.trim(); if (c) tryCode(c); });
+
+        if (/expired=1/.test(location.search)) msg.textContent = 'Your session ended. Please enter the access code again.';
+
+        // A link such as .../index.html#code=XXXX opens straight away (the code is never sent to the page host)
+        const m = location.hash.match(/code=([^&]+)/);
+        if (m) { history.replaceState(null, '', location.pathname); if (await tryCode(decodeURIComponent(m[1]))) return; }
+
+        const saved = MEEG.getCode();
+        if (saved) { try { if (await MEEG.verify(saved)) return open(); } catch (e) {} }
+    })();
+    </script>
 </body>
 </html>

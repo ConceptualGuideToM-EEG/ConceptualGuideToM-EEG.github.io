@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monograph Assessment Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 40px; display: flex; gap: 30px; height: 100vh; box-sizing: border-box; }
+        .control-panel { background: #4F4D50; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 400px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; color: #fff; }
+        .output-panel { background: #D0D9DE; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); flex-grow: 1; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+
+        .form-area { overflow-y: auto; flex-grow: 1; padding-right: 5px; }
+        h1 { color: #1189AF; margin-top: 0; font-size: 28px; }
+        h2 { color: #212529; margin-top: 0; font-size: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; color: #D0D9DE; }
+        select, input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; background: #fff; color: #333; }
+        .hint { font-size: 11px; color: #D0D9DE; margin-top: 4px; display: block; opacity: 0.8; }
+        .radio-group { display: flex; gap: 20px; }
+
+        .history-list-box { border: 1px solid #ced4da; border-radius: 6px; max-height: 120px; overflow-y: auto; background: #fff; padding: 5px; margin-top: 5px; }
+        .history-item { padding: 8px; font-size: 12px; cursor: pointer; border-bottom: 1px solid #f1f3f5; color: #495057; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 4px; }
+        .history-item:hover { background: #f1f3f5; color: #1189AF; }
+        .history-item:last-child { border-bottom: none; }
+
+        button { width: 100%; background: #1189AF; color: white; border: none; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; margin-top: 15px; }
+        button:hover { background: #0e7292; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+
+        .chat-history-container { flex-grow: 1; overflow-y: auto; padding: 15px; margin-top: 10px; display: flex; flex-direction: column; gap: 20px; border: 1px solid #b0bec5; border-radius: 8px; background: #fafafa; }
+        .message-row-user { display: flex; justify-content: flex-end; }
+        .bubble-user { background: #e1f5fe; color: #0277bd; padding: 14px 18px; border-radius: 12px 12px 2px 12px; max-width: 85%; font-size: 13px; border: 1px solid #b3e5fc; line-height: 1.4; white-space: pre-wrap; }
+        .message-row-ai { display: flex; justify-content: flex-start; }
+        .bubble-ai { background: white; color: #212529; padding: 20px 25px; border-radius: 12px 12px 12px 2px; max-width: 90%; font-size: 15px; border: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.02); width: 100%; box-sizing: border-box; }
+
+        .bubble-ai h3 { color: #1189AF; border-bottom: 1px solid #e9ecef; padding-bottom: 6px; margin-top: 20px; font-size: 17px; }
+        .bubble-ai h3:first-child { margin-top: 0; }
+        .bubble-ai ul { padding-left: 20px; margin-bottom: 14px; }
+        .bubble-ai li { margin-bottom: 6px; line-height: 1.5; }
+
+        .spinner-container { display: flex; align-items: center; gap: 12px; padding: 5px 10px; background: transparent; width: fit-content; }
+        .academic-spinner { width: 20px; height: 20px; border: 3px solid rgba(17, 137, 175, 0.15); border-top: 3px solid #1189AF; border-radius: 50%; animation: spin 1s linear infinite; }
+        .loading-text { font-size: 13px; color: #555; font-style: italic; font-weight: 500; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+<script src="tutor.js"></script>
+</head>
+<body>
+
+    <div class="control-panel">
+            <img src="header.gif" alt="Animated GIF" style="max-width:50%; height:auto;">
+        <h1>From neuronal signals to brain networks: <br>Assessment Portal</h1>
+
+        <div class="form-area">
+            <div class="form-group">
+                <label for="scope">1. Textual Scope</label>
+                <select id="scope" multiple style="height: 130px;">
+                    <option value="Complete Book">Complete Book</option>
+                    <option value="Preface">Preface</option>
+                    <option value="Chapter 1">Chapter 1</option>
+                    <option value="Chapter 2">Chapter 2</option>
+                    <option value="Chapter 3">Chapter 3</option>
+                    <option value="Chapter 4">Chapter 4</option>
+                    <option value="Chapter 5">Chapter 5</option>
+                    <option value="Chapter 6">Chapter 6</option>
+                    <option value="Chapter 7">Chapter 7</option>
+                </select>
+                <span class="hint">💡 Hold down <b>Ctrl</b> to select multiple chapters.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">2. Question Quantity</label>
+                <input type="number" id="quantity" min="1" max="10" value="3">
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">3. Cognitive Level</label>
+                <select id="difficulty">
+                    <option value="Basic Comprehension">Basic Comprehension</option>
+                    <option value="Intermediate Analysis" selected>Intermediate Analysis</option>
+                    <option value="Advanced Integration">Advanced Integration</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>4. Cross-Session Exclusion</label>
+                <div class="radio-group">
+                    <label style="font-weight: normal; color: #D0D9DE;"><input type="radio" name="exclusion" value="Yes" checked> Yes</label>
+                    <label style="font-weight: normal; color: #D0D9DE;"><input type="radio" name="exclusion" value="No"> No</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📋 Recent threads on this device (last 20)</label>
+                <div class="history-list-box" id="saved-threads-list">Loading saved threads...</div>
+            </div>
+        </div>
+
+        <button id="generate-btn" onclick="submitExamRequest()">Generate Exam Questions</button>
+    </div>
+
+    <div class="output-panel">
+        <h2 id="thread-header">Active Examination Thread History</h2>
+        <hr style="border: 0; border-top: 1px solid #b0bec5; margin-bottom: 10px;">
+
+        <div class="chat-history-container" id="chat-timeline">
+            <div class="message-row-ai">
+                <div class="bubble-ai" style="color: #212529; font-style: normal; border-style: solid;">
+                    Configure parameters on the left or select a saved thread to continue it.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Threads are kept only in this browser (localStorage). Nothing about them is stored on a server.
+        const THREADS_KEY = 'meeg_exam_threads';
+        let threads = [];
+        try { threads = JSON.parse(localStorage.getItem(THREADS_KEY) || '[]'); } catch (e) { threads = []; }
+        let active = null;                 // the thread being continued (null = new thread)
+        let dynamicChatHistory = [];       // messages shown on screen
+
+        function saveThreads() {
+            threads = threads.slice(0, 30);
+            try { localStorage.setItem(THREADS_KEY, JSON.stringify(threads)); } catch (e) {}
+        }
+
+        function fetchServerChats() {
+            const listContainer = document.getElementById('saved-threads-list');
+            listContainer.innerHTML = '';
+            const fresh = document.createElement('div');
+            fresh.className = 'history-item';
+            fresh.innerText = '＋ New thread';
+            fresh.onclick = () => startNewThread();
+            listContainer.appendChild(fresh);
+            threads.slice(0, 20).forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerText = t.name;
+                div.onclick = () => loadSpecificThread(t.id);
+                listContainer.appendChild(div);
+            });
+            if (!threads.length) {
+                const note = document.createElement('div');
+                note.style.cssText = 'padding:8px; font-size:12px; color:#999;';
+                note.innerText = 'No saved threads on this device yet.';
+                listContainer.appendChild(note);
+            }
+        }
+
+        function startNewThread() {
+            active = null;
+            dynamicChatHistory = [];
+            document.getElementById('thread-header').innerText = 'Active Examination Thread History';
+            renderHistoryTimeline();
+        }
+
+        function loadSpecificThread(id) {
+            const t = threads.find(x => x.id === id);
+            if (!t) return;
+            active = t;
+            dynamicChatHistory = t.messages;
+            document.getElementById('thread-header').innerText = `Thread: ${t.name}`;
+            renderHistoryTimeline();
+        }
+
+        // The last 20 real messages across all threads on this device (used when Exclusion = Yes)
+        function recentMessagesForExclusion() {
+            const all = [];
+            threads.forEach(t => t.messages.forEach(m => { if (!m.err) all.push(m); }));
+            all.sort((a, b) => a.ts - b.ts);
+            return all.slice(-20).map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text }));
+        }
+
+        function renderHistoryTimeline() {
+            const timeline = document.getElementById('chat-timeline');
+            timeline.innerHTML = '';
+
+            const defaultRow = document.createElement('div');
+            defaultRow.className = 'message-row-ai';
+            defaultRow.innerHTML = `
+                <div class="bubble-ai" style="color: #212529; font-style: normal; border-style: solid;">
+                    Configure parameters on the left or select a saved thread to continue it. Saved threads stay in this browser only.
+                </div>`;
+            timeline.appendChild(defaultRow);
+
+            dynamicChatHistory.forEach(msg => {
+                const rowDiv = document.createElement('div');
+                const bubbleDiv = document.createElement('div');
+                rowDiv.className = msg.role === 'user' ? 'message-row-user' : 'message-row-ai';
+                bubbleDiv.className = msg.role === 'user' ? 'bubble-user' : 'bubble-ai';
+
+                if (msg.role === 'user') {
+                    bubbleDiv.innerText = msg.text.startsWith('⚙️') ? msg.text : `⚙️ Configuration Parameters:\n${msg.text}`;
+                } else {
+                    bubbleDiv.innerHTML = marked.parse(msg.text);
+                }
+                rowDiv.appendChild(bubbleDiv);
+                timeline.appendChild(rowDiv);
+            });
+            timeline.scrollTop = timeline.scrollHeight;
+        }
+
+        async function submitExamRequest() {
+            const btn = document.getElementById('generate-btn');
+            const timeline = document.getElementById('chat-timeline');
+
+            const selectedOptions = Array.from(document.getElementById('scope').selectedOptions);
+            const scopeValues = selectedOptions.map(option => option.value);
+
+            if (scopeValues.length === 0) {
+                alert("Please select at least one Chapter or 'Complete Book'.");
+                return;
+            }
+
+            const scopeText = scopeValues.join(', ');
+            const quantity = document.getElementById('quantity').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const exclusion = document.querySelector('input[name="exclusion"]:checked').value;
+
+            const promptPayload = `1. Scope: ${scopeText}\n2. Quantity: ${quantity}\n3. Difficulty Level: ${difficulty}\n4. Exclusion: ${exclusion}`;
+
+            // With Exclusion = Yes, send the recent history (all threads on this device) so the model can avoid repeats.
+            const history = exclusion === 'Yes' ? recentMessagesForExclusion() : [];
+
+            if (!active) {
+                active = { id: Date.now(), name: `${scopeText} · ${difficulty} · ${new Date().toLocaleString()}`, ts: Date.now(), messages: [] };
+                threads.unshift(active);
+                dynamicChatHistory = active.messages;
+                document.getElementById('thread-header').innerText = `Thread: ${active.name}`;
+            }
+            dynamicChatHistory.push({ role: 'user', text: promptPayload, ts: Date.now() });
+            saveThreads();
+            renderHistoryTimeline();
+            btn.disabled = true;
+
+            const spinnerId = 'active-timeline-loader';
+            const spinnerRow = document.createElement('div');
+            spinnerRow.className = 'message-row-ai';
+            spinnerRow.id = spinnerId;
+            spinnerRow.innerHTML = `
+                <div class="bubble-ai" style="background:#f8f9fa; border-color:#e9ecef; padding: 12px 20px;">
+                    <div class="spinner-container">
+                        <div class="academic-spinner"></div>
+                        <div class="loading-text">Assembling examination matrices from textbook context...</div>
+                    </div>
+                </div>`;
+            timeline.appendChild(spinnerRow);
+            timeline.scrollTop = timeline.scrollHeight;
+
+            try {
+                const messages = history.concat([{ role: 'user', content: promptPayload }]);
+                const data = await MEEG.chat('exam', messages, { scope: scopeValues });
+
+                const activeLoader = document.getElementById(spinnerId);
+                if (activeLoader) activeLoader.remove();
+
+                if (data.textResponse) {
+                    let cleanText = data.textResponse;
+                    if (cleanText.includes("<think>")) {
+                        cleanText = cleanText.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+                    }
+                    dynamicChatHistory.push({ role: 'ai', text: cleanText, ts: Date.now() });
+                } else {
+                    dynamicChatHistory.push({ role: 'ai', text: `### ⚠️ Warning\nEmpty or bad data frame received from server.`, ts: Date.now(), err: true });
+                }
+            } catch (err) {
+                const activeLoader = document.getElementById(spinnerId);
+                if (activeLoader) activeLoader.remove();
+                dynamicChatHistory.push({ role: 'ai', text: `### ❌ Connection Lost\n${err.message}`, ts: Date.now(), err: true });
+            } finally {
+                btn.disabled = false;
+                saveThreads();
+                renderHistoryTimeline();
+                fetchServerChats();
+            }
+        }
+
+        fetchServerChats();
+    </script>
+</body>
+</html>

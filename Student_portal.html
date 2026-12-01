@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 40px; display: flex; gap: 30px; height: 100vh; box-sizing: border-box; }
+        .control-panel { background: #4F4D50; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 400px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; color: #fff; }
+        .output-panel { background: #D0D9DE; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); flex-grow: 1; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+        h1 { color: #1189AF; margin-top: 0; font-size: 28px; }
+        h2 { color: #212529; margin-top: 0; font-size: 20px; }
+        .form-group { margin-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; color: #D0D9DE; }
+        textarea { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; flex-grow: 1; resize: none; background: #fff; color: #333; }
+        button { width: 100%; background: #1189AF; color: white; border: none; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; margin-top: 15px; }
+        button:hover { background: #0e7292; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+
+        .chat-history-container { flex-grow: 1; overflow-y: auto; padding: 15px; margin-top: 10px; display: flex; flex-direction: column; gap: 20px; border: 1px solid #b0bec5; border-radius: 8px; background: #fafafa; }
+        .message-row-user { display: flex; justify-content: flex-end; }
+        .bubble-user { background: #e6fffa; color: #0e7490; padding: 14px 18px; border-radius: 12px 12px 2px 12px; max-width: 85%; font-size: 14px; border: 1px solid #c3fae8; line-height: 1.4; }
+        .message-row-ai { display: flex; justify-content: flex-start; }
+        .bubble-ai { background: white; color: #212529; padding: 20px 25px; border-radius: 12px 12px 12px 2px; max-width: 90%; font-size: 15px; border: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.02); width: 100%; box-sizing: border-box; }
+        .bubble-ai h3 { color: #1189AF; border-bottom: 1px solid #e9ecef; padding-bottom: 6px; margin-top: 20px; font-size: 17px; }
+        .bubble-ai h3:first-child { margin-top: 0; }
+        .bubble-ai ul { padding-left: 20px; margin-bottom: 14px; }
+        .bubble-ai li { margin-bottom: 6px; line-height: 1.5; }
+
+        .spinner-container { display: flex; align-items: center; gap: 12px; padding: 5px 10px; background: transparent; width: fit-content; }
+        .academic-spinner { width: 20px; height: 20px; border: 3px solid rgba(17, 137, 175, 0.15); border-top: 3px solid #1189AF; border-radius: 50%; animation: spin 1s linear infinite; }
+        .loading-text { font-size: 13px; color: #555; font-style: italic; font-weight: 500; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+<script src="tutor.js"></script>
+</head>
+<body>
+
+    <div class="control-panel">
+        <img src="header.gif" alt="Animated GIF" style="max-width:50%; height:auto;">
+        <h1>From neuronal signals to brain networks: <br>Ask & Learn</h1>
+        <p style="color:#D0D9DE; font-size:13px; margin-bottom:25px;">Type your question regarding the neuroimaging textbook. The assistant will guide you through the core scientific logic.</p>
+
+        <div class="form-group">
+            <label for="student-query">Your Question</label>
+            <textarea id="student-query" placeholder="e.g., What is the structural difference between a trial and a condition? Or how does sLORETA handle source reconstruction?"></textarea>
+        </div>
+
+        <button id="generate-btn" onclick="submitStudentQuery()">Ask Assistant</button>
+    </div>
+
+    <div class="output-panel">
+        <h2>Interactive Tutorial Dialogue History</h2>
+        <hr style="border: 0; border-top: 1px solid #b0bec5; margin-bottom: 10px;">
+
+        <div class="chat-history-container" id="chat-timeline">
+            <div class="message-row-ai">
+                <div class="bubble-ai" style="color: #212529; font-style: normal; border-style: solid;">
+                    Hello! Welcome to the academic assistant for the book "From Neuronal Signals to Brain Networks". Type your question and the assistant will guide you through the core scientific logic.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentChatHistory = [];
+
+        document.getElementById('student-query').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                submitStudentQuery();
+            }
+        });
+
+        function renderTimeline() {
+            const timeline = document.getElementById('chat-timeline');
+            timeline.innerHTML = '';
+
+            const welcomeRow = document.createElement('div');
+            welcomeRow.className = 'message-row-ai';
+            welcomeRow.innerHTML = `
+                <div class="bubble-ai" style="color: #212529; font-style: normal; border-style: solid;">
+                    Hello! Welcome to the academic assistant for the book "From Neuronal Signals to Brain Networks". Type your question and the assistant will guide you through the core scientific logic.
+                </div>`;
+            timeline.appendChild(welcomeRow);
+
+            studentChatHistory.forEach(msg => {
+                const rowDiv = document.createElement('div');
+                const bubbleDiv = document.createElement('div');
+                rowDiv.className = msg.role === 'user' ? 'message-row-user' : 'message-row-ai';
+                bubbleDiv.className = msg.role === 'user' ? 'bubble-user' : 'bubble-ai';
+
+                if (msg.role === 'user') {
+                    bubbleDiv.innerText = msg.text;
+                } else {
+                    bubbleDiv.innerHTML = marked.parse(msg.text);
+                }
+                rowDiv.appendChild(bubbleDiv);
+                timeline.appendChild(rowDiv);
+            });
+            timeline.scrollTop = timeline.scrollHeight;
+        }
+
+        async function submitStudentQuery() {
+            const btn = document.getElementById('generate-btn');
+            const timeline = document.getElementById('chat-timeline');
+            const inputField = document.getElementById('student-query');
+            const queryText = inputField.value.trim();
+
+            if (!queryText) return;
+
+            studentChatHistory.push({ role: 'user', text: queryText });
+            renderTimeline();
+            inputField.value = '';
+            btn.disabled = true;
+
+            const spinnerId = 'active-timeline-loader';
+            const spinnerRow = document.createElement('div');
+            spinnerRow.className = 'message-row-ai';
+            spinnerRow.id = spinnerId;
+            spinnerRow.innerHTML = `
+                <div class="bubble-ai" style="background:#f8f9fa; border-color:#e9ecef; padding: 12px 20px;">
+                    <div class="spinner-container">
+                        <div class="academic-spinner"></div>
+                        <div class="loading-text">Analyzing monograph vector matrices...</div>
+                    </div>
+                </div>`;
+            timeline.appendChild(spinnerRow);
+            timeline.scrollTop = timeline.scrollHeight;
+
+            try {
+                const messages = studentChatHistory
+                    .filter(m => !/^### (⚠️|❌)/.test(m.text))
+                    .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text }));
+                const data = await MEEG.chat('student', messages);
+
+                const activeLoader = document.getElementById(spinnerId);
+                if (activeLoader) activeLoader.remove();
+
+                if (data.textResponse) {
+                    let cleanText = data.textResponse;
+                    if (cleanText.includes("<think>")) {
+                        cleanText = cleanText.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+                    }
+                    studentChatHistory.push({ role: 'ai', text: cleanText });
+                } else {
+                    studentChatHistory.push({ role: 'ai', text: "### ⚠️ System Update\nEmpty data returned from tutorial node." });
+                }
+            } catch (err) {
+                const activeLoader = document.getElementById(spinnerId);
+                if (activeLoader) activeLoader.remove();
+                studentChatHistory.push({ role: 'ai', text: `### ❌ Connection Fault\nUnable to synchronize container backend: ${err.message}` });
+            } finally {
+                btn.disabled = false;
+                renderTimeline();
+            }
+        }
+    </script>
+</body>
+</html>
