@@ -32,6 +32,30 @@
         .academic-spinner { width: 20px; height: 20px; border: 3px solid rgba(17, 137, 175, 0.15); border-top: 3px solid #1189AF; border-radius: 50%; animation: spin 1s linear infinite; }
         .loading-text { font-size: 13px; color: #555; font-style: italic; font-weight: 500; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+        /* ---- Small screens: stack the two boxes (information on top, bot responses underneath) ---- */
+        @media (max-width: 1000px) {
+            body { padding: 24px; gap: 20px; }
+            .control-panel { width: 340px !important; padding: 22px; }
+            .output-panel { padding: 22px; }
+        }
+        @media (max-width: 820px) {
+            body { flex-direction: column; height: auto; min-height: 100vh; padding: 16px; gap: 16px; }
+            .control-panel { width: 100% !important; height: auto !important; flex-shrink: 1; padding: 20px; overflow: visible; }
+            .output-panel { width: 100%; height: auto !important; flex-grow: 0; padding: 20px; }
+            .chat-history-container, .report-display { flex-grow: 0; min-height: 320px; max-height: 75vh; }
+            textarea { min-height: 130px; }
+            .form-area { overflow: visible; }
+            .control-panel > img { max-width: 220px !important; }
+            h1 { font-size: 24px; }
+            .bubble-ai { max-width: 100%; padding: 16px 18px; }
+            .radio-group { flex-wrap: wrap; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .control-panel, .output-panel { padding: 16px; border-radius: 10px; }
+            h1 { font-size: 21px; }
+        }
     </style>
 <script src="tutor.js"></script>
 </head>
@@ -39,8 +63,8 @@
 
     <div class="control-panel">
         <img src="header.gif" alt="Animated GIF" style="max-width:50%; height:auto;">
-        <h1>Recording, Mapping and Analyzing Brain Signals and Networks: <br>Ask & Learn</h1>
-        <p style="color:#D0D9DE; font-size:13px; margin-bottom:25px;">Type your question regarding the contents of the textbook. The assistant will guide you through the core scientific logic.</p>
+        <h1>From neuronal signals to brain networks: <br>Ask & Learn</h1>
+        <p style="color:#D0D9DE; font-size:13px; margin-bottom:25px;">Type your question regarding the neuroimaging textbook. The assistant will guide you through the core scientific logic.</p>
 
         <div class="form-group">
             <label for="student-query">Your Question</label>
@@ -57,7 +81,7 @@
         <div class="chat-history-container" id="chat-timeline">
             <div class="message-row-ai">
                 <div class="bubble-ai" style="color: #212529; font-style: normal; border-style: solid;">
-                    Hello! Welcome to the academic assistant for the book "Recording, Mapping and Analyzing Brain Signals and Networks". Type your question and the assistant will guide you through the core scientific logic.
+                    Hello! Welcome to the academic assistant for the book "From Neuronal Signals to Brain Networks". Type your question and the assistant will guide you through the core scientific logic.
                 </div>
             </div>
         </div>
@@ -156,6 +180,20 @@
                 renderTimeline();
             }
         }
+    </script>
+
+    <script>
+    // On a phone the answer appears underneath the form: bring it into view when a request is sent.
+    (function () {
+        var btn = document.getElementById('generate-btn');
+        var out = document.querySelector('.output-panel');
+        if (!btn || !out) return;
+        btn.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 820px)').matches) {
+                setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+            }
+        });
+    })();
     </script>
 </body>
 </html>

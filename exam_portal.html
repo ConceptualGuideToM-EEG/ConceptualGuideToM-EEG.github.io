@@ -43,6 +43,30 @@
         .academic-spinner { width: 20px; height: 20px; border: 3px solid rgba(17, 137, 175, 0.15); border-top: 3px solid #1189AF; border-radius: 50%; animation: spin 1s linear infinite; }
         .loading-text { font-size: 13px; color: #555; font-style: italic; font-weight: 500; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+        /* ---- Small screens: stack the two boxes (information on top, bot responses underneath) ---- */
+        @media (max-width: 1000px) {
+            body { padding: 24px; gap: 20px; }
+            .control-panel { width: 340px !important; padding: 22px; }
+            .output-panel { padding: 22px; }
+        }
+        @media (max-width: 820px) {
+            body { flex-direction: column; height: auto; min-height: 100vh; padding: 16px; gap: 16px; }
+            .control-panel { width: 100% !important; height: auto !important; flex-shrink: 1; padding: 20px; overflow: visible; }
+            .output-panel { width: 100%; height: auto !important; flex-grow: 0; padding: 20px; }
+            .chat-history-container, .report-display { flex-grow: 0; min-height: 320px; max-height: 75vh; }
+            textarea { min-height: 130px; }
+            .form-area { overflow: visible; }
+            .control-panel > img { max-width: 220px !important; }
+            h1 { font-size: 24px; }
+            .bubble-ai { max-width: 100%; padding: 16px 18px; }
+            .radio-group { flex-wrap: wrap; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .control-panel, .output-panel { padding: 16px; border-radius: 10px; }
+            h1 { font-size: 21px; }
+        }
     </style>
 <script src="tutor.js"></script>
 </head>
@@ -50,7 +74,7 @@
 
     <div class="control-panel">
             <img src="header.gif" alt="Animated GIF" style="max-width:50%; height:auto;">
-        <h1>Recording, Mapping and Analyzing Brain Signals and Networks: <br>Assessment Portal</h1>
+        <h1>From neuronal signals to brain networks: <br>Assessment Portal</h1>
 
         <div class="form-area">
             <div class="form-group">
@@ -278,6 +302,20 @@
         }
 
         fetchServerChats();
+    </script>
+
+    <script>
+    // On a phone the answer appears underneath the form: bring it into view when a request is sent.
+    (function () {
+        var btn = document.getElementById('generate-btn');
+        var out = document.querySelector('.output-panel');
+        if (!btn || !out) return;
+        btn.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 820px)').matches) {
+                setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+            }
+        });
+    })();
     </script>
 </body>
 </html>
