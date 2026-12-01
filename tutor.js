@@ -2,7 +2,7 @@
 // Only the Worker address and the passcode the reader typed are used here. No API keys.
 (function () {
   // >>> Set this to your Worker address after deploying (Cloudflare shows it) <<<
-  const WORKER_URL = "https://meeg-tutor.YOUR-SUBDOMAIN.workers.dev";
+  const WORKER_URL = "https://meeg-tutor.parasvag.workers.dev";
 
   const KEY = "meeg_passcode";
   const isIndex = document.currentScript && document.currentScript.dataset.gate === "index";
